@@ -39,7 +39,7 @@
 <a href="{% url 'chat:stats_dashboard' %}" class="btn-secondary">📊 Dashboard</a>
 <a href="{% url 'chat:index' %}" class="btn-secondary">💬 New Conversation</a>
 <a href="{% url 'chat:literature_review' %}" class="btn-secondary">📝 Literature Review</a>
-<a href="{% url 'chat:corpus' %}" class="btn-secondary" style="border-color:var(--accent); color:var(--accent);">📚 Browse corpus</a>
+<a href="{% url 'chat:corpus' %}" class="btn-secondary" aria-current="page" style="border-color:var(--accent); color:var(--accent);">📚 Browse corpus</a>
 <a href="{% url 'chat:upload_corpus' %}" class="btn-secondary">⬆ Upload documents</a>
 <a href="{% url 'chat:history' %}" class="btn-secondary">🕘 History</a>
 </aside>
@@ -56,8 +56,14 @@
 </div>
                 {% endif %}
 
+                {% if total_docs %}
+<div style="margin-bottom:16px;">
+    <label for="corpus-search" class="c-sub" style="display:block; margin-bottom:8px;">Search domains</label>
+    <input id="corpus-search" type="search" class="lr-input" placeholder="Filter domains by name…" aria-label="Search corpus domains">
+</div>
+                {% endif %}
                 {% for d in domains %}
-<div class="c-card">
+<div class="c-card" data-domain-name="{{ d.name|lower }}">
     <div class="c-card-head">
         <span class="c-card-name"><span class="c-card-icon">📄</span>{{ d.name }}</span>
         <span class="c-card-count">{{ d.count }} doc{{ d.count|pluralize }}</span>
@@ -70,12 +76,21 @@
     </details>
 </div>
                 {% empty %}
-                    {% if corpus_dir_found %}
-<div class="corpus-warning">No domain subfolders found in the corpus directory.</div>
-                    {% endif %}
+<div class="dash-empty">No documents are in the corpus yet.</div>
                 {% endfor %}
 </main>
 </div>
+<script>
+    const corpusSearch = document.getElementById('corpus-search');
+    if (corpusSearch) {
+        corpusSearch.addEventListener('input', () => {
+            const query = corpusSearch.value.trim().toLowerCase();
+            document.querySelectorAll('.c-card[data-domain-name]').forEach((card) => {
+                card.hidden = !card.dataset.domainName.includes(query);
+            });
+        });
+    }
+</script>
 <script src="{% static 'chat/js/theme-nav.js' %}"></script>
 </body>
 </html>

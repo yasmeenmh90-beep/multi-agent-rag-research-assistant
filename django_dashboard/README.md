@@ -62,6 +62,18 @@ chat/                  # the one app
   static/chat/js/chat.js   # fetch() + ReadableStream SSE parsing
 ```
 
+## Dashboard pages
+
+The **Browse corpus** page lists ingested documents by domain and lets you filter domains by name. **Literature Review** generates and displays a cited review, with a copy control for its text. **Upload documents** accepts supported files (up to 20 MB each) or pasted text and adds them to a corpus domain.
+
+Run the dashboard from this directory after completing Setup and starting the FastAPI backend:
+
+```bash
+python manage.py runserver 8001
+```
+
+Then open **http://127.0.0.1:8001** and use Browse corpus, Literature Review, or Upload documents from the sidebar.
+
 ## Admin panel
 
 ```bash
