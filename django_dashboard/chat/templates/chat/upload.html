@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'chat/css/style.css' %}?v=5">
+    {% include 'chat/base.html' %}
     <style>
         .up-title { font-size: 1.6rem; font-weight: 700; font-family: var(--sans); margin: 0 0 6px; }
         .up-subtitle { color: var(--text-dim); font-size: 0.9rem; margin: 0 0 24px; }
@@ -174,7 +175,8 @@
                 const row = document.createElement('div');
                 row.className = 'file-row';
                 const kb = (file.size / 1024).toFixed(0);
-                row.innerHTML = `<span>${file.name} <span style="color:var(--text-dim)">(${kb} KB)</span></span>`;
+                row.innerHTML = `<span><span class="file-name"></span> <span style="color:var(--text-dim)">(${kb} KB)</span></span>`;
+                row.querySelector('.file-name').textContent = file.name;
                 const rm = document.createElement('button');
                 rm.type = 'button';
                 rm.className = 'rm';
@@ -231,5 +233,6 @@
             addFiles(e.dataTransfer.files);
         });
     </script>
+    <script src="{% static 'chat/js/theme-nav.js' %}"></script>
 </body>
 </html>

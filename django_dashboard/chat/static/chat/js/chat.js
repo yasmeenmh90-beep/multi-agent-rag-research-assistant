@@ -55,11 +55,15 @@ document.querySelectorAll('.suggestion-chip').forEach((chip) => {
 });
 
 // ---------- Markdown rendering for messages already in the page ----------
+// Use sanitized Markdown when both libraries load; otherwise show the raw answer as text.
 function renderMarkdownIn(el) {
-    if (!window.marked) return;
     const raw = el.dataset.raw;
     if (raw === undefined) return;
-    el.innerHTML = marked.parse(raw);
+    if (window.DOMPurify && window.marked) {
+        el.innerHTML = DOMPurify.sanitize(marked.parse(raw));
+    } else {
+        el.textContent = raw;
+    }
 }
 document.querySelectorAll('.answer-text[data-raw]').forEach(renderMarkdownIn);
 
@@ -91,6 +95,7 @@ function addUserBubble(text) {
     row.innerHTML = `<div class="bubble user-bubble"></div>`;
     row.querySelector('.bubble').textContent = text;
     messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
     return row;
 }
 
@@ -100,13 +105,14 @@ function addAssistantBubble() {
     row.innerHTML = `
         <div class="bubble assistant-bubble">
             <div class="agent-status"></div>
-            <div class="answer-text"></div>
+            <div class="answer-text"><div class="skeleton answer-skeleton" aria-hidden="true"></div><div class="skeleton answer-skeleton" aria-hidden="true"></div><div class="skeleton answer-skeleton" aria-hidden="true"></div></div>
             <div class="badge-row"></div>
             <details class="trace-block">
                 <summary>Agent trace</summary>
             </details>
         </div>`;
     messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
     return row;
 }
 
@@ -218,7 +224,10 @@ function sourceListEl(items, bubbleId) {
             toggle.type = 'button';
             toggle.className = 'source-toggle';
             toggle.dataset.target = targetId;
-            toggle.innerHTML = `📄 ${item.source} <span class="source-domain">(${item.domain})</span>`;
+            toggle.textContent = `📄 ${item.source} (${item.domain})`;
+            toggle.classList.add('citation-chip');
+            toggle.title = item.snippet || 'Show source snippet';
+            toggle.setAttribute('aria-label', `Source ${item.source} in ${item.domain}; activate to show snippet`);
             li.appendChild(toggle);
 
             const link = document.createElement('a');
@@ -233,7 +242,8 @@ function sourceListEl(items, bubbleId) {
             snippet.className = 'source-snippet';
             snippet.id = targetId;
             snippet.hidden = true;
-            snippet.textContent = `“${item.snippet}”`;
+            snippet.textContent = item.snippet ? `“${item.snippet}”` : '';
+            toggle.addEventListener('click', () => { snippet.hidden = !snippet.hidden; });
             li.appendChild(snippet);
         }
         ul.appendChild(li);
@@ -373,6 +383,7 @@ async function sendMessage(question) {
         });
     } catch (err) {
         stopAgentStatus(statusEl, statusTimer);
+        answerEl.querySelectorAll('.answer-skeleton').forEach((skeleton) => skeleton.remove());
         answerEl.textContent = 'Error calling backend: ' + err;
         sendBtn.disabled = false;
         return;
@@ -413,8 +424,17 @@ async function sendMessage(question) {
                     stopAgentStatus(statusEl, statusTimer);
                 }
                 answerText += event.content;
-                answerEl.innerHTML = window.marked ? marked.parse(answerText) : answerText;
+                answerEl.querySelectorAll('.skeleton').forEach((skeleton) => skeleton.remove());
+                if (window.DOMPurify && window.marked) {
+                    answerEl.innerHTML = DOMPurify.sanitize(marked.parse(answerText));
+                } else {
+                    answerEl.textContent = answerText;
+                }
                 messagesEl.scrollTop = messagesEl.scrollHeight;
+            } else if (event.type === 'error') {
+                stopAgentStatus(statusEl, statusTimer);
+                answerEl.querySelectorAll('.answer-skeleton').forEach((skeleton) => skeleton.remove());
+                answerEl.textContent = event.message || event.error || 'The response stream ended with an error.';
             } else if (event.type === 'done') {
                 stopAgentStatus(statusEl, statusTimer);
                 doneEvent = event;

@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'chat/css/style.css' %}?v=5">
+    {% include 'chat/base.html' %}
     <style>
         .lr-hero { max-width: 880px; margin: 0 auto; padding: 44px 28px 0; }
         .lr-eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; display:flex; align-items:center; gap:8px; }
@@ -280,5 +281,6 @@
             });
         }
     </script>
+    <script src="{% static 'chat/js/theme-nav.js' %}"></script>
 </body>
 </html>
