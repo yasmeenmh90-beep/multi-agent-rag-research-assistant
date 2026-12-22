@@ -54,7 +54,7 @@
             <a href="{% url 'chat:index' %}" class="btn-secondary">💬 New Conversation</a>
             <a href="{% url 'chat:literature_review' %}" class="btn-secondary">📝 Literature Review</a>
             <a href="{% url 'chat:corpus' %}" class="btn-secondary">📚 Browse corpus</a>
-            <a href="{% url 'chat:upload_corpus' %}" class="btn-secondary" style="border-color:var(--accent); color:var(--accent);">⬆ Upload documents</a>
+            <a href="{% url 'chat:upload_corpus' %}" class="btn-secondary" aria-current="page" style="border-color:var(--accent); color:var(--accent);">⬆ Upload documents</a>
             <a href="{% url 'chat:history' %}" class="btn-secondary">🕘 History</a>
         </aside>
 
@@ -96,7 +96,8 @@
                     <div class="dropzone" id="dropzone">
                         <div class="dropzone-icon">⬆</div>
                         <div class="dropzone-text">Drag &amp; drop files here</div>
-                        <div class="dropzone-hint">PDF, TXT, MD, or ZIP · up to 2GB each</div>
+                        <div class="dropzone-hint">PDF, TXT, MD, or ZIP · maximum 20 MB each</div>
+                        <div id="file-size-error" class="corpus-warning" role="alert" hidden>Files larger than 20 MB are not allowed. They were not added.</div>
                         <label class="browse-btn">
                             Browse files
                             <input type="file" id="files-input" name="files" multiple accept=".pdf,.txt,.md,.zip" style="display:none;">
@@ -199,7 +200,7 @@
 
         function addFiles(fileList) {
             const allowed = /\.(pdf|txt|md|zip)$/i;
-            const maxBytes = 2 * 1024 * 1024 * 1024;
+            const maxBytes = 20 * 1024 * 1024;
             const oversized = [];
             Array.from(fileList).forEach((f) => {
                 if (!allowed.test(f.name)) return;
@@ -209,8 +210,10 @@
                 }
                 currentFiles.push(f);
             });
+            const sizeError = document.getElementById('file-size-error');
+            sizeError.hidden = oversized.length === 0;
             if (oversized.length) {
-                alert(`These files exceed 2GB and were skipped: ${oversized.join(', ')}`);
+                sizeError.textContent = `Files larger than 20 MB were not added: ${oversized.join(', ')}`;
             }
             syncInput();
             renderFiles();
