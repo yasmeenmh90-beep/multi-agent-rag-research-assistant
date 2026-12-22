@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'chat/css/style.css' %}?v=2">
+    {% include 'chat/base.html' %}
     <link rel="icon" type="image/x-icon" href="{% static 'chat/img/favicon.ico' %}">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
     <style>
@@ -91,8 +92,10 @@
                     <div class="brand-sub">7-agent pipeline</div>
                 </div>
             </div>
-            <a href="{% url 'chat:stats_dashboard' %}" class="btn-secondary" style="border-color:var(--accent); color:var(--accent);">📊 Dashboard</a>
-            <a href="{% url 'chat:index' %}" class="btn-secondary">💬 New Conversation</a>
+            <a href="{% url 'chat:index' %}" class="btn-secondary">💬 Chat</a>
+            <a href="{% url 'chat:history' %}" class="btn-secondary">🕘 History</a>
+            <a href="{% url 'chat:stats_dashboard' %}" class="btn-secondary" aria-current="page">📊 Stats</a>
+            <a href="{% url 'chat:index' %}" class="btn-secondary">＋ New conversation</a>
             <a href="{% url 'chat:literature_review' %}" class="btn-secondary">📝 Literature Review</a>
             <a href="{% url 'chat:corpus' %}" class="btn-secondary">📚 Browse corpus</a>
             <a href="{% url 'chat:upload_corpus' %}" class="btn-secondary">⬆ Upload documents</a>
@@ -109,6 +112,9 @@
                 <a href="{% url 'chat:index' %}" class="dash-new-conv">+ New conversation</a>
             </div>
 
+            {% if not stats.total_conversations and not stats.total_messages and not stats.corpus_total_docs and not stats.lit_review_count %}
+            <div class="dash-empty" role="status">Your dashboard is ready. Start a conversation or add documents to see your real activity here.</div>
+            {% endif %}
             <div class="dash-grid">
                 <div class="dash-card">
                     <div class="dash-card-icon">💬</div>
@@ -145,11 +151,11 @@
             <div class="dash-row dash-row-3">
                 <div class="dash-panel">
                     <h3>📈 Conversations (14 days)</h3>
-                    <div class="chart-box"><canvas id="convChart"></canvas></div>
+                    <div class="chart-box"><div class="skeleton chart-skeleton" aria-hidden="true"></div><canvas id="convChart"></canvas></div>
                 </div>
                 <div class="dash-panel">
                     <h3>Grounded vs ungrounded</h3>
-                    <div class="chart-box chart-box-sm"><canvas id="groundedChart"></canvas></div>
+                    <div class="chart-box chart-box-sm"><div class="skeleton chart-skeleton" aria-hidden="true"></div><canvas id="groundedChart"></canvas></div>
                     <div class="dash-legend">
                         <span><span class="dot" style="background:var(--good)"></span>Grounded {{ stats.grounded_count }}</span>
                         <span><span class="dot" style="background:var(--warn)"></span>Ungrounded {{ stats.ungrounded_count }}</span>
@@ -160,11 +166,11 @@
             <div class="dash-row dash-row-2">
                 <div class="dash-panel">
                     <h3>📊 Domain distribution</h3>
-                    <div class="chart-box"><canvas id="domainChart"></canvas></div>
+                    <div class="chart-box"><div class="skeleton chart-skeleton" aria-hidden="true"></div><canvas id="domainChart"></canvas></div>
                 </div>
                 <div class="dash-panel">
                     <h3>Response time (last {{ response_times|length }} turns)</h3>
-                    <div class="chart-box"><canvas id="latencyChart"></canvas></div>
+                    <div class="chart-box"><div class="skeleton chart-skeleton" aria-hidden="true"></div><canvas id="latencyChart"></canvas></div>
                 </div>
             </div>
 
@@ -398,5 +404,6 @@
             });
         })();
     </script>
+    <script src="{% static 'chat/js/theme-nav.js' %}"></script>
 </body>
 </html>

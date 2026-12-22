@@ -8,10 +8,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'chat/css/style.css' %}?v=13">
+    {% include 'chat/base.html' %}
     <link rel="icon" type="image/x-icon" href="{% static 'chat/img/favicon.ico' %}">
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'chat/img/favicon-32.png' %}">
     <link rel="apple-touch-icon" href="{% static 'chat/img/favicon-180.png' %}">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <style>
         /* Light visual polish - no ids/classes touched that chat.js relies on,
            only additive rules layered on top of style.css. */
@@ -37,7 +39,9 @@
                 </div>
             </div>
 
-            <a href="{% url 'chat:stats_dashboard' %}" class="btn-secondary">📊 Dashboard</a>
+            <a href="{% url 'chat:index' %}" class="btn-secondary" aria-current="page">💬 Chat</a>
+            <a href="{% url 'chat:history' %}" class="btn-secondary">🕘 History</a>
+            <a href="{% url 'chat:stats_dashboard' %}" class="btn-secondary">📊 Stats</a>
             <button id="new-conversation" class="btn-new">+ New conversation</button>
             <a href="{% url 'chat:literature_review' %}" class="btn-secondary">📝 Literature Review</a>
             <a href="{% url 'chat:corpus' %}" class="btn-secondary">📚 Browse corpus</a>
@@ -171,5 +175,6 @@
 
     <script>window.DJANGO_URLS = {stream: "{% url 'chat:stream_chat' %}", newConversation: "{% url 'chat:new_conversation' %}", downloadSource: "{% url 'chat:download_source' %}", setFeedback: "{% url 'chat:set_feedback' 0 %}"};</script>
     <script src="{% static 'chat/js/chat.js' %}?v=13"></script>
+    <script src="{% static 'chat/js/theme-nav.js' %}"></script>
 </body>
 </html>
