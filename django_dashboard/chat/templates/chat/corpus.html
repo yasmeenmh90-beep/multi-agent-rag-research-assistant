@@ -24,6 +24,7 @@
     .c-file-list { list-style: none; margin: 10px 0 0; padding: 0; }
     .c-file-list li { padding: 6px 0; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 0.82rem; color: var(--text-dim); }
     .c-file-list li:last-child { border-bottom: none; }
+    #corpus-search-count { margin: 8px 0 0; font-size: 0.82rem; }
 </style>
 </head>
 <body>
@@ -59,7 +60,11 @@
                 {% if total_docs %}
 <div style="margin-bottom:16px;">
     <label for="corpus-search" class="c-sub" style="display:block; margin-bottom:8px;">Search domains</label>
-    <input id="corpus-search" type="search" class="lr-input" placeholder="Filter domains by name…" aria-label="Search corpus domains">
+    <div style="display:flex; gap:8px; align-items:center;">
+        <input id="corpus-search" type="search" class="lr-input" placeholder="Filter domains by name…" aria-label="Search corpus domains">
+        <button id="corpus-search-clear" type="button" class="btn-secondary">Clear</button>
+    </div>
+    <div id="corpus-search-count" class="c-sub" aria-live="polite" hidden></div>
 </div>
                 {% endif %}
                 {% for d in domains %}
@@ -82,12 +87,35 @@
 </div>
 <script>
     const corpusSearch = document.getElementById('corpus-search');
+    const corpusSearchClear = document.getElementById('corpus-search-clear');
+    const corpusSearchCount = document.getElementById('corpus-search-count');
     if (corpusSearch) {
-        corpusSearch.addEventListener('input', () => {
+        const domainCards = Array.from(document.querySelectorAll('.c-card[data-domain-name]'));
+        const filterDomains = () => {
             const query = corpusSearch.value.trim().toLowerCase();
-            document.querySelectorAll('.c-card[data-domain-name]').forEach((card) => {
-                card.hidden = !card.dataset.domainName.includes(query);
+            let matchingDomains = 0;
+            domainCards.forEach((card) => {
+                const matches = card.dataset.domainName.includes(query);
+                card.hidden = !matches;
+                if (matches) matchingDomains += 1;
             });
+            corpusSearchCount.hidden = !query;
+            if (query) corpusSearchCount.textContent = `${matchingDomains} of ${domainCards.length} domains`;
+        };
+        corpusSearch.addEventListener('input', filterDomains);
+        corpusSearchClear.addEventListener('click', () => {
+            corpusSearch.value = '';
+            filterDomains();
+            corpusSearch.focus();
+        });
+        document.addEventListener('keydown', (event) => {
+            const target = event.target;
+            const typingInField = target instanceof HTMLElement &&
+                (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+            if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !typingInField) {
+                event.preventDefault();
+                corpusSearch.focus();
+            }
         });
     }
 </script>
