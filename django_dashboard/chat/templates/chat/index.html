@@ -20,7 +20,13 @@
         .messages { padding: 20px 24px; }
         .bubble { box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
         .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; opacity: 0.75; }
-        .empty-mark { font-size: 2.2rem; color: var(--accent); margin-bottom: 10px; }
+        .empty-state { opacity: 1; text-align: center; padding: 40px 16px; }
+        .empty-mark { font-size: 1.6rem; color: var(--accent); margin-bottom: 12px; }
+        .empty-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; color: var(--text); }
+        .empty-text { margin: 0 0 20px; color: var(--text-dim); font-size: 0.9rem; }
+        .empty-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 720px; }
+        .empty-chips .empty-chip { display: inline-flex; width: auto; margin: 0; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 0.82rem; cursor: pointer; }
+        .empty-chips .empty-chip:hover { border-color: var(--accent); color: var(--accent); }
         .composer { box-shadow: 0 -2px 8px rgba(0,0,0,0.15); }
         #question-input { border-radius: 10px; }
         #send-btn { border-radius: 10px; font-weight: 700; }
@@ -46,7 +52,6 @@
             <a href="{% url 'chat:literature_review' %}" class="btn-secondary">📝 Literature Review</a>
             <a href="{% url 'chat:corpus' %}" class="btn-secondary">📚 Browse corpus</a>
             <a href="{% url 'chat:upload_corpus' %}" class="btn-secondary">⬆ Upload documents</a>
-            <a href="{% url 'chat:history' %}" class="btn-secondary">🕘 History</a>
         </aside>
 
         <main class="main">
@@ -153,7 +158,15 @@
                 {% empty %}
                     <div class="empty-state">
                         <div class="empty-mark">◆</div>
-                        <p>Ask something from the ingested corpus to get started.</p>
+                        <h2 class="empty-title">New conversation</h2>
+                        <p class="empty-text">Ask something from the ingested corpus to get started</p>
+                        <div class="empty-chips">
+                            <button type="button" class="empty-chip suggestion-chip" data-question="What is BERT?">What is BERT?</button>
+                            <button type="button" class="empty-chip suggestion-chip" data-question="Explain the attention mechanism">Explain attention mechanism</button>
+                            <button type="button" class="empty-chip suggestion-chip" data-question="Summarize this paper">Summarize this paper</button>
+                            <button type="button" class="empty-chip suggestion-chip" data-question="Compare the retrieval approaches in the corpus">Compare approaches</button>
+                            <button type="button" class="empty-chip suggestion-chip" data-question="Find recent papers on RAG">Find recent papers on RAG</button>
+                        </div>
                     </div>
                 {% endfor %}
             </div>

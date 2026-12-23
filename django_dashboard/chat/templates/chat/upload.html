@@ -15,14 +15,14 @@
         .up-subtitle { color: var(--text-dim); font-size: 0.9rem; margin: 0 0 24px; }
         .up-tab { padding: 8px 16px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); color: var(--text-dim); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
         .up-tab.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
-        .dropzone { border: 2px dashed var(--border); border-radius: 12px; padding: 48px 24px; text-align: center; transition: border-color 0.15s, background 0.15s; }
+        .dropzone { border: 2px dashed rgba(45,212,191,0.35); border-radius: 16px; padding: 48px 24px; background: rgba(45,212,191,0.03); text-align: center; transition: border-color 0.15s, background 0.15s; }
         .dropzone.dragging { border-color: var(--accent); background: var(--accent-dim); }
-        .dropzone-icon { font-size: 2rem; margin-bottom: 12px; color: var(--text-dim); }
+        .dropzone-icon { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--accent); background: var(--accent-dim); }
         .dropzone.dragging .dropzone-icon { color: var(--accent); }
         .dropzone-text { font-weight: 600; margin-bottom: 4px; }
         .dropzone-hint { color: var(--text-dim); font-size: 0.8rem; margin-bottom: 16px; }
-        .browse-btn { display: inline-block; padding: 9px 18px; border-radius: 8px; background: var(--panel-raised); border: 1px solid var(--border); color: var(--text); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-        .browse-btn:hover { border-color: var(--accent); }
+        .browse-btn { display: inline-block; padding: 9px 18px; border-radius: 10px; background: var(--accent); border: 1px solid var(--accent); color: #06201c; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+        .browse-btn:hover { filter: brightness(1.08); }
         .file-row { display: flex; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-top: 8px; font-size: 0.85rem; }
         .file-row .rm { cursor: pointer; color: var(--text-dim); background: none; border: none; font-size: 0.9rem; }
         .file-row .rm:hover { color: #E24B4A; }

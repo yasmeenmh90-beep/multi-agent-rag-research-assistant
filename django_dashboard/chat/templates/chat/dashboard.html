@@ -99,7 +99,6 @@
             <a href="{% url 'chat:literature_review' %}" class="btn-secondary">📝 Literature Review</a>
             <a href="{% url 'chat:corpus' %}" class="btn-secondary">📚 Browse corpus</a>
             <a href="{% url 'chat:upload_corpus' %}" class="btn-secondary">⬆ Upload documents</a>
-            <a href="{% url 'chat:history' %}" class="btn-secondary">🕘 History</a>
         </aside>
 
         <main class="main" style="padding: 32px; overflow-y: auto; overflow-x: hidden; min-width: 0;">
@@ -157,7 +156,7 @@
                     <h3>Grounded vs ungrounded</h3>
                     <div class="chart-box chart-box-sm"><div class="skeleton chart-skeleton" aria-hidden="true"></div><canvas id="groundedChart"></canvas></div>
                     <div class="dash-legend">
-                        <span><span class="dot" style="background:var(--good)"></span>Grounded {{ stats.grounded_count }}</span>
+                        <span><span class="dot" style="background:var(--accent)"></span>Grounded {{ stats.grounded_count }}</span>
                         <span><span class="dot" style="background:var(--warn)"></span>Ungrounded {{ stats.ungrounded_count }}</span>
                     </div>
                 </div>
@@ -248,7 +247,7 @@
                 labels: convTrend.map(d => d.date),
                 datasets: [{
                     data: convTrend.map(d => d.count),
-                    borderColor: accent, backgroundColor: accent + '33',
+                    borderColor: accent, backgroundColor: 'rgba(45,212,191,0.18)',
                     fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2,
                 }],
             },
@@ -269,7 +268,7 @@
                 labels: ['Grounded', 'Ungrounded'],
                 datasets: [{
                     data: [{{ stats.grounded_count }}, {{ stats.ungrounded_count }}],
-                    backgroundColor: [good, warn],
+                    backgroundColor: [accent, warn],
                     borderWidth: 0,
                 }],
             },
